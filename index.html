@@ -1,0 +1,1725 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Smit Ghori — Data Engineer, Machine Learning & Analytics Portfolio.">
+  <meta name="author" content="Smit Ghori">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07080b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Smit Ghori — Data Engineer & ML Developer">
+  <meta property="og:description" content="Portfolio of Smit Ghori — scalable data pipelines, forecasting models, PySpark, Databricks, Kafka, and applied machine learning.">
+  <meta property="og:image" content="assets/edited.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Smit Ghori — Data Engineer & ML Developer">
+  <meta name="twitter:description" content="Scalable data pipelines, forecasting models, and applied ML portfolio.">
+  <meta name="twitter:image" content="assets/edited.jpeg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080b'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%2315e889'/%3E%3C/svg%3E">
+  <title>Smit Ghori — Data Engineer &amp; ML Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0c10',
+            surface: '#11141a',
+            surfaceElev: '#161a22',
+            emeraldAccent: '#15e889',
+            emeraldDeep: '#099e5b',
+            inkLight: '#f4f6f5',
+            inkMuted: '#9ca3af',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            spinSlow: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' },
+            },
+            floatGentle: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45', transform: 'scale(0.97)' },
+              '50%': { opacity: '0.88', transform: 'scale(1.04)' },
+            },
+            packetFlow: {
+              '0%': { transform: 'translateX(-12px)', opacity: '0' },
+              '30%': { opacity: '1' },
+              '70%': { opacity: '1' },
+              '100%': { transform: 'translateX(26px)', opacity: '0' },
+            },
+            sheen: {
+              '0%': { transform: 'translateX(-150%) skewX(-18deg)' },
+              '100%': { transform: 'translateX(260%) skewX(-18deg)' },
+            },
+            heroLineIn: {
+              '0%': { transform: 'translateY(110%)', opacity: '0' },
+              '100%': { transform: 'translateY(0%)', opacity: '1' },
+            },
+            clusterDrift: {
+              '0%, 100%': { transform: 'translate(0px, 0px)' },
+              '50%': { transform: 'translate(2px, -3px)' },
+            },
+          },
+          animation: {
+            marquee: 'marquee 30s linear infinite',
+            'spin-slow': 'spinSlow 18s linear infinite',
+            'float-gentle': 'floatGentle 5.5s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 4.5s ease-in-out infinite',
+            'packet-flow': 'packetFlow 1.8s ease-in-out infinite',
+            'cluster-drift': 'clusterDrift 4s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @property --rim-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes rimRotate {
+      to { --rim-angle: 360deg; }
+    }
+
+    ::selection {
+      background: #15e889;
+      color: #0a0c10;
+    }
+
+    /* Subtle micro noise grain (silky, non-speckled) */
+    .noise-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    /* Architectural subtle grid pattern on dark sections */
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* Hero masked line entrance */
+    .hero-reveal-line {
+      display: inline-block;
+      animation: heroLineIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.97);
+      filter: blur(5px);
+      transition:
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* Animated conic gradient border for Portrait */
+    .portrait-rim {
+      background: conic-gradient(
+        from var(--rim-angle),
+        rgba(21, 232, 137, 0.95) 0deg,
+        rgba(21, 232, 137, 0.12) 95deg,
+        rgba(255, 255, 255, 0.25) 180deg,
+        rgba(21, 232, 137, 0.1) 275deg,
+        rgba(21, 232, 137, 0.95) 360deg
+      );
+      animation: rimRotate 6s linear infinite;
+    }
+
+    /* Portrait 3D tilt + glare */
+    .portrait-stage {
+      perspective: 1200px;
+    }
+    .portrait-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.45s ease;
+      will-change: transform;
+    }
+    .portrait-depth-1 {
+      transform: translateZ(26px);
+    }
+    .portrait-card:hover .portrait-sheen {
+      animation: sheen 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Cursor-following spotlight on dark cards */
+    .spotlight-card {
+      position: relative;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(320px circle at var(--mx) var(--my), rgba(21, 232, 137, 0.55), transparent 55%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(21, 232, 137, 0.11), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Split arrow button interaction */
+    .split-btn:hover .split-arrow {
+      transform: translate(2px, -2px) rotate(45deg);
+    }
+    .split-btn:hover .split-circle {
+      background-color: #15e889;
+      color: #0a0c10;
+      transform: scale(1.08);
+    }
+
+    /* Notched card corner */
+    .notch-badge {
+      box-shadow: -8px 8px 0 0 #0a0c10;
+    }
+    .notch-badge-light {
+      box-shadow: -8px 8px 0 0 #ffffff;
+    }
+
+    /* SVG line-draw animation */
+    .draw-line {
+      stroke-dasharray: 640;
+      stroke-dashoffset: 640;
+      transition: stroke-dashoffset 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .is-visible .draw-line {
+      stroke-dashoffset: 0;
+    }
+
+    /* Bar chart grow */
+    .bar-grow {
+      transform-origin: bottom;
+      transform: scaleY(0.12);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .is-visible .bar-grow {
+      transform: scaleY(1);
+    }
+
+    /* Accordion smooth height */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item.is-open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Custom spring cursor (fine pointer only) */
+    @media (pointer: fine) {
+      .custom-cursor-active * {
+        cursor: none !important;
+      }
+      .custom-cursor-active input,
+      .custom-cursor-active textarea {
+        cursor: text !important;
+      }
+      .custom-cursor-active select {
+        cursor: pointer !important;
+      }
+    }
+    #cursorRing {
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.25s ease,
+                  border-color 0.25s ease;
+    }
+
+    /* Click ripple */
+    .cursor-ripple {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 1.5px solid #15e889;
+      pointer-events: none;
+      z-index: 9997;
+      transform: translate(-50%, -50%) scale(1);
+      animation: rippleOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rippleOut {
+      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.6); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; filter: none; }
+      .draw-line { stroke-dashoffset: 0; }
+      .bar-grow { transform: scaleY(1); }
+      #cursorDot, #cursorRing, #cursorGlow { display: none !important; }
+    }
+  </style>
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+      .draw-line { stroke-dashoffset: 0 !important; }
+      .bar-grow { transform: scaleY(1) !important; }
+    </style>
+  </noscript>
+</head>
+
+<body class="bg-obsidian text-inkLight font-sans antialiased overflow-x-hidden">
+
+  <!-- Top Scroll Progress Hairline -->
+  <div id="scrollProgress" class="fixed top-0 left-0 h-[2px] w-0 bg-gradient-to-r from-emeraldAccent via-[#5ff7b3] to-emeraldAccent z-[60] pointer-events-none shadow-[0_0_12px_#15e889]"></div>
+
+  <!-- Global Ambient Cursor Glow + Custom Spring Cursor -->
+  <div id="cursorGlow" class="fixed top-0 left-0 w-[520px] h-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none z-[5] opacity-0 transition-opacity duration-500 hidden md:block" style="background: radial-gradient(circle, rgba(21,232,137,0.12) 0%, rgba(21,232,137,0.03) 40%, transparent 70%);"></div>
+  <div id="cursorDot" class="fixed top-0 left-0 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emeraldAccent pointer-events-none z-[9999] opacity-0 shadow-[0_0_14px_#15e889] hidden md:block"></div>
+  <div id="cursorRing" class="fixed top-0 left-0 w-9 h-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emeraldAccent/60 pointer-events-none z-[9998] opacity-0 hidden md:flex items-center justify-center backdrop-blur-[1px]">
+    <span id="cursorLabel" class="font-mono text-[9px] font-semibold tracking-wider text-obsidian opacity-0 transition-opacity duration-150 whitespace-nowrap"></span>
+  </div>
+
+  <!-- Floating Top Navigation Bar -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
+    <div id="navBar" class="pointer-events-auto max-w-4xl mx-auto bg-[#0b0e13]/80 backdrop-blur-xl border border-white/10 rounded-md px-3 sm:px-4 h-14 flex items-center justify-between transition-all duration-300 shadow-[0_14px_45px_rgba(0,0,0,0.55)]">
+      <a href="#home" class="magnetic text-white font-semibold text-base tracking-tight px-2 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emeraldAccent shadow-[0_0_12px_#15e889] animate-pulse"></span>
+        <span>Smit Ghori</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-white/75">
+        <a href="#about" class="hover:text-emeraldAccent transition-colors py-1">About</a>
+        <a href="#projects" class="hover:text-emeraldAccent transition-colors py-1">Projects</a>
+        <a href="#skills" class="hover:text-emeraldAccent transition-colors py-1">Toolkit</a>
+        <a href="#resumes" class="hover:text-emeraldAccent transition-colors py-1">Resumes</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#contact" data-cursor="TALK" class="magnetic bg-emeraldAccent hover:bg-[#3ef5a3] text-obsidian font-semibold text-xs px-4 py-2 rounded-sm transition-colors duration-200 shadow-[0_0_24px_rgba(21,232,137,0.28)]">
+          Get in touch
+        </a>
+        <button id="menuBtn" type="button" aria-label="Toggle navigation" class="md:hidden border border-white/15 text-white/85 hover:text-emeraldAccent hover:border-emeraldAccent/50 rounded-sm px-2.5 py-2 text-xs transition-colors">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <nav id="mobileNav" class="pointer-events-auto hidden md:hidden max-w-4xl mx-auto mt-2 bg-[#0b0e13]/95 backdrop-blur-xl border border-white/10 rounded-md p-4 space-y-3 text-sm text-white/80 shadow-2xl">
+      <a href="#about" class="block py-1 hover:text-emeraldAccent transition-colors">About &amp; Experience</a>
+      <a href="#projects" class="block py-1 hover:text-emeraldAccent transition-colors">Featured Projects</a>
+      <a href="#process" class="block py-1 hover:text-emeraldAccent transition-colors">Approach</a>
+      <a href="#skills" class="block py-1 hover:text-emeraldAccent transition-colors">Technical Toolkit</a>
+      <a href="#resumes" class="block py-1 hover:text-emeraldAccent transition-colors">Education &amp; Resumes</a>
+      <a href="#contact" class="block py-1 text-emeraldAccent font-medium">Get in touch ↗</a>
+    </nav>
+  </header>
+
+  <main id="home">
+
+    <!-- HERO SECTION WITH DEEP OBSIDIAN CANVAS & CRISP ANIMATED BEAMS -->
+    <section class="relative min-h-screen bg-[#07080b] pt-24 pb-8 px-4 sm:px-8 flex flex-col justify-between overflow-hidden border-b border-white/10">
+      <!-- Live Animated Deep Obsidian + Sharp Beam + Data-Constellation Canvas -->
+      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="absolute inset-0 noise-overlay pointer-events-none"></div>
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian to-transparent pointer-events-none"></div>
+
+      <!-- Architectural side framing lines -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full flex-1 flex flex-col justify-between border-x border-white/[0.08] px-4 sm:px-8 lg:px-12 pt-3 pb-2">
+        <span class="hidden sm:block absolute -top-1 -left-1 w-2 h-2 bg-white/35"></span>
+        <span class="hidden sm:block absolute -top-1 -right-1 w-2 h-2 bg-white/35"></span>
+
+        <!-- Centered Top Hero Heading -->
+        <div class="text-center max-w-4xl mx-auto pt-2 sm:pt-4">
+          <p class="text-xs sm:text-sm font-medium text-emeraldAccent tracking-wide mb-3">
+            Smit Ghori <span class="text-white/35 mx-1.5">·</span> <span class="text-white/65 font-normal">Ahmedabad, India</span>
+          </p>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[66px] font-medium tracking-[-0.045em] leading-[1.03] text-white">
+            <span class="block overflow-hidden"><span class="hero-reveal-line" style="animation-delay: 60ms;">Data Engineer &amp;</span></span>
+            <span class="block overflow-hidden"><span class="hero-reveal-line text-white/95" style="animation-delay: 180ms;">ML Developer</span></span>
+          </h1>
+        </div>
+
+        <!-- 3-Column Bottom Composition: Bio+CTA | Centered Animated Portrait | Stats/Highlights -->
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_minmax(280px,330px)_1fr] gap-8 lg:gap-8 items-end mt-6 lg:mt-4">
+
+          <!-- Left Column: Intro + Magnetic Split CTA -->
+          <div class="order-2 lg:order-1 pb-2 lg:pb-5 reveal" style="transition-delay: 200ms;">
+            <p class="text-sm sm:text-[15px] leading-relaxed text-white/75 max-w-sm">
+              I build scalable data pipelines, forecasting models, and analytics systems that turn raw messy datasets into clear, reliable decisions.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <a href="#contact" data-cursor="GO" class="magnetic split-btn inline-flex items-center gap-1.5 group">
+                <span class="bg-white text-obsidian font-medium text-xs sm:text-sm px-7 py-3.5 rounded-sm transition-colors group-hover:bg-emeraldAccent overflow-hidden shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
+                  <span class="relative block h-5 overflow-hidden">
+                    <span class="block leading-5 transition-transform duration-300 group-hover:-translate-y-full">Let's talk</span>
+                    <span class="block leading-5 transition-transform duration-300 group-hover:-translate-y-full" aria-hidden="true">Let's talk</span>
+                  </span>
+                </span>
+                <span class="split-circle w-11 h-11 rounded-full bg-white text-obsidian flex items-center justify-center transition-all duration-300 shadow-[0_8px_28px_rgba(0,0,0,0.45)]">
+                  <svg class="split-arrow w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </a>
+
+              <a href="assets/resumes/Smit_Ghori_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor="PDF" class="magnetic text-xs font-mono uppercase tracking-wider text-white/75 hover:text-emeraldAccent border-b border-white/25 hover:border-emeraldAccent pb-1 transition-colors">
+                Resume ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Center Column: Properly Aligned & Cursor-Interactive Animated Portrait -->
+          <div class="order-1 lg:order-2 flex justify-center items-end reveal" style="transition-delay: 120ms;">
+            <div class="portrait-stage relative w-full max-w-[285px] sm:max-w-[320px] mx-auto">
+              <!-- Subtle emerald aura behind portrait -->
+              <div class="absolute -inset-3 rounded-2xl bg-gradient-to-t from-emeraldAccent/25 via-emeraldAccent/5 to-transparent blur-2xl animate-pulse-glow pointer-events-none"></div>
+
+              <!-- Gentle floating wrapper -->
+              <div class="animate-float-gentle">
+                <!-- Animated rotating conic rim border -->
+                <div class="portrait-rim p-[1.5px] rounded-2xl shadow-[0_28px_80px_rgba(0,0,0,0.9)]">
+                  <!-- Interactive 3D tilt card -->
+                  <div id="portraitCard" data-cursor="SMIT" class="group/portrait portrait-card relative rounded-[15px] overflow-hidden bg-[#0c0e12]">
+                    <!-- Interactive cursor spotlight glare inside portrait -->
+                    <div id="portraitGlare" class="pointer-events-none absolute inset-0 z-20 opacity-0 group-hover/portrait:opacity-100 transition-opacity duration-300" style="background: radial-gradient(260px circle at 50% 50%, rgba(21,232,137,0.22), transparent 65%);"></div>
+
+                    <!-- Top-right floating status pill -->
+                    <div class="portrait-depth-1 absolute top-3 right-3 z-20 flex items-center gap-1.5 bg-[#07080b]/80 backdrop-blur-md border border-white/15 rounded-full px-2.5 py-1 shadow-lg">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent animate-ping"></span>
+                      <span class="font-mono text-[9px] tracking-wider text-white/95 uppercase">Open to work</span>
+                    </div>
+
+                    <!-- Diagonal light sheen on hover -->
+                    <div class="portrait-sheen pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-[150%] z-20"></div>
+
+                    <!-- User Portrait Image (assets/edited.jpeg) -->
+                    <div class="aspect-[5/6] w-full overflow-hidden relative">
+                      <img
+                        src="assets/edited.jpeg"
+                        alt="Smit Ghori — Data Engineer and ML Developer"
+                        loading="eager"
+                        decoding="async"
+                        class="w-full h-full object-cover object-top scale-[1.01] group-hover/portrait:scale-[1.06] transition-transform duration-700 ease-out"
+                      >
+                      <!-- Dark edge vignette so portrait blends cleanly into dark theme -->
+                      <div class="pointer-events-none absolute inset-0 shadow-[inset_0_0_55px_rgba(7,8,11,0.65)]"></div>
+                    </div>
+
+                    <!-- Seamless dark gradient melt at bottom -->
+                    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#07080b] via-[#07080b]/75 to-transparent z-10"></div>
+
+                    <!-- Clean aligned caption inside bottom frame -->
+                    <div class="portrait-depth-1 absolute inset-x-0 bottom-0 p-4 z-20 flex items-end justify-between gap-3">
+                      <div>
+                        <p class="font-mono text-[9px] uppercase tracking-[0.22em] text-emeraldAccent">Data &amp; ML</p>
+                        <p class="text-base font-semibold tracking-tight text-white mt-0.5">Smit Ghori<span class="text-emeraldAccent">.</span></p>
+                      </div>
+                      <span class="font-mono text-[9px] text-white/85 border border-emeraldAccent/35 bg-emeraldAccent/10 backdrop-blur-sm rounded-full px-2.5 py-0.5">
+                        MCA ’27
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Metrics & Stack Badges -->
+          <div class="order-3 flex flex-col items-start lg:items-end justify-end pb-2 lg:pb-5 reveal" style="transition-delay: 240ms;">
+            <div class="flex items-center -space-x-2.5 mb-3">
+              <span class="w-9 h-9 rounded-full bg-white text-obsidian font-mono text-[10px] font-semibold flex items-center justify-center border-2 border-[#07080b] shadow">PY</span>
+              <span class="w-9 h-9 rounded-full bg-emeraldAccent text-obsidian font-mono text-[10px] font-semibold flex items-center justify-center border-2 border-[#07080b] shadow">SQL</span>
+              <span class="w-9 h-9 rounded-full bg-surfaceElev text-white font-mono text-[10px] font-semibold flex items-center justify-center border-2 border-white/25 shadow">ML</span>
+              <span class="pl-5 text-2xl sm:text-3xl font-semibold text-emeraldAccent tracking-tight counter" data-count="7" data-suffix="+">0+</span>
+            </div>
+            <p class="text-sm font-medium text-white">Featured Data &amp; ML Projects</p>
+            <p class="text-xs text-white/60 mt-1 lg:text-right">PySpark · Databricks · Kafka · Scikit-learn</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE / KEY STATS STRIP -->
+    <div class="relative bg-obsidian border-b border-white/10 py-5 overflow-hidden">
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-obsidian to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-obsidian to-transparent z-10"></div>
+      <div class="flex whitespace-nowrap w-max animate-marquee hover:[animation-play-state:paused] items-center gap-10 text-xl sm:text-2xl font-normal tracking-tight">
+        <span class="flex items-center gap-10">
+          <span><strong class="text-emeraldAccent font-semibold">93,601</strong> <span class="text-white/75">cotton price records</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+          <span><strong class="text-emeraldAccent font-semibold">126</strong> <span class="text-white/75">APMC mandis modeled</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+          <span><strong class="text-emeraldAccent font-semibold">1M+</strong> <span class="text-white/75">e-commerce rows analyzed</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+          <span><strong class="text-emeraldAccent font-semibold">35+</strong> <span class="text-white/75">PDF utilities shipped</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+          <span><strong class="text-emeraldAccent font-semibold">9.02</strong> <span class="text-white/75">BCA CGPA</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+        </span>
+        <span class="flex items-center gap-10" aria-hidden="true">
+          <span><strong class="text-emeraldAccent font-semibold">93,601</strong> <span class="text-white/75">cotton price records</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+          <span><strong class="text-emeraldAccent font-semibold">126</strong> <span class="text-white/75">APMC mandis modeled</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+          <span><strong class="text-emeraldAccent font-semibold">1M+</strong> <span class="text-white/75">e-commerce rows analyzed</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+          <span><strong class="text-emeraldAccent font-semibold">35+</strong> <span class="text-white/75">PDF utilities shipped</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+          <span><strong class="text-emeraldAccent font-semibold">9.02</strong> <span class="text-white/75">BCA CGPA</span></span>
+          <span class="text-emeraldAccent text-lg">✦</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- SECTION {01} ABOUT & EXPERIENCE (DARK WITH ARCHITECTURAL GRID) -->
+    <section id="about" class="bg-obsidian bg-arch-grid px-4 sm:px-8 border-b border-white/10">
+      <div class="max-w-7xl mx-auto border-x border-white/[0.08] px-4 sm:px-8 lg:px-12 py-24 relative">
+        <span class="hidden sm:block absolute -top-1 -left-1 w-2 h-2 bg-white/35"></span>
+        <span class="hidden sm:block absolute -top-1 -right-1 w-2 h-2 bg-white/35"></span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[0.42fr_0.58fr] gap-12 items-start">
+          <!-- Left: Section Tag + Rotating Circular Stamp -->
+          <div class="reveal">
+            <div class="inline-flex items-center gap-2.5 text-xs text-white/75">
+              <span class="w-2 h-2 rounded-full bg-emeraldAccent shadow-[0_0_10px_#15e889]"></span>
+              <span class="font-mono tracking-wide">{01} About &amp; Experience</span>
+            </div>
+
+            <!-- Rotating circular stamp with cursor hover speed boost -->
+            <div class="mt-10 relative w-40 h-40 flex items-center justify-center group/stamp">
+              <svg viewBox="0 0 160 160" class="w-full h-full animate-spin-slow group-hover/stamp:scale-105 transition-transform duration-500">
+                <defs>
+                  <path id="circlePath" d="M 80, 80 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0" />
+                </defs>
+                <circle cx="80" cy="80" r="76" fill="none" stroke="rgba(21,232,137,0.18)" stroke-width="1" />
+                <text fill="rgba(255,255,255,0.88)" font-size="10.5" font-family="JetBrains Mono, monospace" letter-spacing="3.8">
+                  <textPath href="#circlePath">DATA THAT DRIVES DECISIONS ✦ </textPath>
+                </text>
+              </svg>
+              <svg viewBox="0 0 60 60" class="w-12 h-12 absolute text-emeraldAccent/60 group-hover/stamp:rotate-45 transition-transform duration-700">
+                <ellipse cx="26" cy="30" rx="14" ry="22" transform="rotate(-18 26 30)" fill="none" stroke="currentColor" stroke-width="1" />
+                <ellipse cx="30" cy="30" rx="14" ry="22" transform="rotate(-18 30 30)" fill="none" stroke="currentColor" stroke-width="1" />
+                <ellipse cx="34" cy="30" rx="14" ry="22" transform="rotate(-18 34 30)" fill="none" stroke="currentColor" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Bio + Magnetic CTA -->
+          <div class="reveal" style="transition-delay: 100ms;">
+            <h2 class="text-2xl sm:text-3xl lg:text-[34px] font-normal leading-[1.3] tracking-[-0.02em] text-white">
+              I enjoy the full data lifecycle — turning messy raw records into <span class="text-emeraldAccent">structured pipelines</span>, predictive models, and insights backed by evidence.
+            </h2>
+            <p class="text-sm sm:text-base text-white/65 leading-relaxed mt-6 max-w-2xl">
+              Currently pursuing an MCA at LJ University, Ahmedabad (Expected 2027), building on a 9.02 CGPA BCA foundation. My hands-on experience spans Python, SQL, PySpark, Databricks, Kafka, Power BI, and Scikit-learn, alongside a Data Science internship at Codomax Digital Solutions.
+            </p>
+
+            <div class="mt-8">
+              <a href="#projects" data-cursor="WORK" class="magnetic split-btn inline-flex items-center gap-1.5 group">
+                <span class="bg-white text-obsidian font-medium text-xs sm:text-sm px-7 py-3.5 rounded-sm transition-colors group-hover:bg-emeraldAccent overflow-hidden">
+                  <span class="relative block h-5 overflow-hidden">
+                    <span class="block leading-5 transition-transform duration-300 group-hover:-translate-y-full">Explore projects</span>
+                    <span class="block leading-5 transition-transform duration-300 group-hover:-translate-y-full" aria-hidden="true">Explore projects</span>
+                  </span>
+                </span>
+                <span class="split-circle w-11 h-11 rounded-full bg-white text-obsidian flex items-center justify-center transition-all duration-300">
+                  <svg class="split-arrow w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Notched Experience & Profile Cards with Cursor Spotlight -->
+        <div id="experience" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20">
+          <!-- Card 01 -->
+          <article class="spotlight-card group relative bg-surface border border-white/10 rounded-sm p-6 pt-7 flex flex-col justify-between min-h-[255px] transition-transform duration-300 hover:-translate-y-1.5 reveal">
+            <div class="notch-badge absolute top-0 right-0 w-12 h-12 bg-obsidian flex items-center justify-center rounded-bl-sm z-10">
+              <svg class="w-5 h-5 text-emeraldAccent group-hover:rotate-90 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="relative z-10">
+              <p class="font-mono text-xs text-white/55">08 Oct – 07 Nov 2026</p>
+              <h3 class="text-xl sm:text-2xl font-medium tracking-tight text-white mt-3">Data Science Intern</h3>
+              <ul class="text-xs text-white/65 space-y-1.5 mt-4 list-disc pl-4">
+                <li>Data cleaning &amp; EDA using Python, Pandas, and NumPy.</li>
+                <li>Trend visualization with Matplotlib &amp; Seaborn; Scikit-learn ML basics.</li>
+              </ul>
+            </div>
+            <div class="relative z-10 mt-8 pt-4 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-white/80">Completed</span>
+                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-white/80">Codomax Digital</span>
+              </div>
+              <span class="font-mono text-sm font-medium text-emeraldAccent">01</span>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 h-[2px] bg-emeraldAccent"></div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="spotlight-card group relative bg-surface border border-white/10 rounded-sm p-6 pt-7 flex flex-col justify-between min-h-[255px] transition-transform duration-300 hover:-translate-y-1.5 reveal" style="transition-delay: 80ms;">
+            <div class="notch-badge absolute top-0 right-0 w-12 h-12 bg-obsidian flex items-center justify-center rounded-bl-sm z-10">
+              <svg class="w-5 h-5 text-white/55 group-hover:text-emeraldAccent group-hover:scale-110 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 14l9-5-9-5-9 5 9 5z" /><path d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z" />
+              </svg>
+            </div>
+            <div class="relative z-10">
+              <p class="font-mono text-xs text-white/55">2025 – Expected 2027</p>
+              <h3 class="text-xl sm:text-2xl font-medium tracking-tight text-white mt-3">MCA Candidate</h3>
+              <ul class="text-xs text-white/65 space-y-1.5 mt-4 list-disc pl-4">
+                <li>Focus on Data Engineering, Distributed Pipelines, and Applied ML.</li>
+                <li>Building real-world projects with PySpark, Databricks &amp; Kafka.</li>
+              </ul>
+            </div>
+            <div class="relative z-10 mt-8 pt-4 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-white/80">Postgraduate</span>
+                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-white/80">LJ University</span>
+              </div>
+              <span class="font-mono text-sm font-medium text-white/60 group-hover:text-emeraldAccent transition-colors">02</span>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 h-[2px] bg-emeraldAccent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="spotlight-card group relative bg-surface border border-white/10 rounded-sm p-6 pt-7 flex flex-col justify-between min-h-[255px] transition-transform duration-300 hover:-translate-y-1.5 reveal" style="transition-delay: 160ms;">
+            <div class="notch-badge absolute top-0 right-0 w-12 h-12 bg-obsidian flex items-center justify-center rounded-bl-sm z-10">
+              <svg class="w-5 h-5 text-white/55 group-hover:text-emeraldAccent group-hover:scale-110 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13h4v8H3zM10 9h4v12h-4zM17 4h4v17h-4z" />
+              </svg>
+            </div>
+            <div class="relative z-10">
+              <p class="font-mono text-xs text-white/55">2022 – 2025</p>
+              <h3 class="text-xl sm:text-2xl font-medium tracking-tight text-white mt-3">BCA · 9.02 CGPA</h3>
+              <ul class="text-xs text-white/65 space-y-1.5 mt-4 list-disc pl-4">
+                <li>Strong foundation in databases, programming, and analytics.</li>
+                <li>Fluent in English, Hindi, and Gujarati · Based in Ahmedabad.</li>
+              </ul>
+            </div>
+            <div class="relative z-10 mt-8 pt-4 flex items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-white/80">Graduate</span>
+                <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] text-white/80">CVM University</span>
+              </div>
+              <span class="font-mono text-sm font-medium text-white/60 group-hover:text-emeraldAccent transition-colors">03</span>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 h-[2px] bg-emeraldAccent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION {02} FEATURED PROJECTS (LIGHT CONTRAST SECTION) -->
+    <section id="projects" class="bg-white text-obsidian px-4 sm:px-8 border-b border-black/10">
+      <div class="max-w-7xl mx-auto border-x border-black/[0.07] px-4 sm:px-8 lg:px-12 py-24 relative">
+        <span class="hidden sm:block absolute -top-1 -left-1 w-2 h-2 bg-black/25"></span>
+        <span class="hidden sm:block absolute -top-1 -right-1 w-2 h-2 bg-black/25"></span>
+
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <div class="inline-flex items-center gap-2 text-xs text-black/60">
+            <span class="w-2 h-2 rounded-full bg-emeraldAccent"></span>
+            <span class="font-mono tracking-wide">{02} Featured projects</span>
+          </div>
+          <h2 class="text-4xl sm:text-6xl font-medium tracking-[-0.04em] text-obsidian mt-3">
+            My recent works
+          </h2>
+          <p class="text-sm text-black/60 mt-4">
+            Seven hands-on projects spanning Machine Learning, Data Engineering, and Exploratory Analytics.
+          </p>
+
+          <!-- Interactive Category Filters -->
+          <div class="flex flex-wrap justify-center gap-2 mt-7" role="tablist" aria-label="Filter projects">
+            <button type="button" data-filter="all" class="filter-btn magnetic px-4 py-1.5 rounded-full text-xs font-medium bg-obsidian text-white transition-all">All (7)</button>
+            <button type="button" data-filter="ml" class="filter-btn magnetic px-4 py-1.5 rounded-full text-xs font-medium bg-black/5 text-black/70 hover:bg-black/10 transition-all">Machine Learning</button>
+            <button type="button" data-filter="de" class="filter-btn magnetic px-4 py-1.5 rounded-full text-xs font-medium bg-black/5 text-black/70 hover:bg-black/10 transition-all">Data Engineering</button>
+            <button type="button" data-filter="analytics" class="filter-btn magnetic px-4 py-1.5 rounded-full text-xs font-medium bg-black/5 text-black/70 hover:bg-black/10 transition-all">Analytics &amp; Python</button>
+          </div>
+        </div>
+
+        <!-- 2-Column Project Cards Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-14">
+
+          <!-- Project 1 -->
+          <article data-category="ml" data-cursor="VIEW ↗" class="project-card group reveal">
+            <div class="relative aspect-[16/11] bg-[#0d1411] rounded-sm overflow-hidden p-6 flex flex-col justify-between border border-black/10 transition-shadow duration-500 group-hover:shadow-[0_24px_55px_rgba(0,0,0,0.22)]">
+              <div class="notch-badge-light absolute top-0 right-0 w-12 h-12 bg-white flex items-center justify-center z-10">
+                <a href="https://lnkd.in/dGzsqjpY" target="_blank" rel="noopener noreferrer" aria-label="View repository" class="w-9 h-9 rounded-sm bg-[#272a2e] group-hover:bg-emeraldAccent text-white group-hover:text-obsidian flex items-center justify-center transition-colors duration-300">
+                  <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" /></svg>
+                </a>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-emeraldAccent/85 pr-10">
+                <span>01 / FORECAST MODEL</span>
+                <span>2016–2026</span>
+              </div>
+              <div class="my-auto bg-obsidian/90 border border-emeraldAccent/25 rounded-sm p-4 group-hover:scale-[1.03] transition-transform duration-500">
+                <svg viewBox="0 0 500 130" class="w-full h-24 overflow-visible">
+                  <path class="draw-line" d="M0 105 C40 94 55 68 90 84 S145 112 180 70 S235 82 265 58 S315 74 345 40 S400 58 430 28 S470 38 500 12" fill="none" stroke="#15e889" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M0 105 C40 94 55 68 90 84 S145 112 180 70 S235 82 265 58 S315 74 345 40 S400 58 430 28 S470 38 500 12 L500 130 L0 130Z" fill="#15e889" opacity="0.1"/>
+                  <circle cx="500" cy="12" r="5" fill="#15e889" class="animate-ping" style="transform-origin: 500px 12px;" />
+                  <circle cx="500" cy="12" r="4" fill="#15e889" />
+                </svg>
+                <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center font-mono">
+                  <div><span class="text-emeraldAccent text-sm font-semibold">0.8214</span><p class="text-[9px] text-white/50">R² SCORE</p></div>
+                  <div><span class="text-emeraldAccent text-sm font-semibold">2.45%</span><p class="text-[9px] text-white/50">MAPE</p></div>
+                  <div><span class="text-emeraldAccent text-sm font-semibold">151</span><p class="text-[9px] text-white/50">DAYS</p></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Python</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Scikit-learn</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Ensemble ML</span>
+              </div>
+            </div>
+            <div class="mt-4">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="text-xl font-medium tracking-tight text-obsidian">Gujarat Cotton Price Forecasting</h3>
+                <a href="https://lnkd.in/dGzsqjpY" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-emerald-700 hover:text-emerald-500 font-medium">Repo ↗</a>
+              </div>
+              <p class="text-sm text-black/60 mt-1.5 leading-relaxed">
+                End-to-end forecasting across 30 Gujarat districts using 93,601 historical records from 126 APMC mandis with a 75% HistGradientBoosting + 25% Ridge ensemble.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article data-category="de" data-cursor="STREAM" class="project-card group reveal" style="transition-delay: 80ms;">
+            <div class="relative aspect-[16/11] bg-[#12131a] rounded-sm overflow-hidden p-6 flex flex-col justify-between border border-black/10 transition-shadow duration-500 group-hover:shadow-[0_24px_55px_rgba(0,0,0,0.22)]">
+              <div class="notch-badge-light absolute top-0 right-0 w-12 h-12 bg-white flex items-center justify-center z-10">
+                <span class="w-9 h-9 rounded-sm bg-[#272a2e] group-hover:bg-emeraldAccent text-white group-hover:text-obsidian flex items-center justify-center transition-colors duration-300">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                </span>
+              </div>
+              <div class="font-mono text-[11px] text-emeraldAccent/85">02 / EVENT STREAMING · 2026</div>
+              <div class="my-auto flex items-center justify-center gap-2 sm:gap-3 group-hover:scale-[1.03] transition-transform duration-500">
+                <div class="bg-white/[0.06] border border-white/15 rounded-sm px-4 py-3 text-center text-white">
+                  <div class="text-lg">⌁</div>
+                  <p class="font-mono text-[10px] mt-1">PRODUCER</p>
+                </div>
+                <div class="relative w-7 h-4 flex items-center justify-center overflow-hidden">
+                  <span class="w-full h-[1px] bg-white/25"></span>
+                  <span class="absolute w-2 h-2 rounded-full bg-emeraldAccent shadow-[0_0_8px_#15e889] animate-packet-flow"></span>
+                </div>
+                <div class="bg-emeraldAccent text-obsidian rounded-sm px-5 py-3.5 text-center font-semibold shadow-[0_0_28px_rgba(21,232,137,0.35)]">
+                  <div class="text-lg">▦</div>
+                  <p class="font-mono text-[10px] mt-1">KAFKA KRaft</p>
+                </div>
+                <div class="relative w-7 h-4 flex items-center justify-center overflow-hidden">
+                  <span class="w-full h-[1px] bg-white/25"></span>
+                  <span class="absolute w-2 h-2 rounded-full bg-emeraldAccent shadow-[0_0_8px_#15e889] animate-packet-flow" style="animation-delay: 0.7s;"></span>
+                </div>
+                <div class="bg-white/[0.06] border border-white/15 rounded-sm px-4 py-3 text-center text-white">
+                  <div class="text-lg">⇢</div>
+                  <p class="font-mono text-[10px] mt-1">CONSUMER</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Kafka 4.4.0</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">KRaft Mode</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Streaming</span>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-xl font-medium tracking-tight text-obsidian">Apache Kafka — Producer &amp; Consumer</h3>
+              <p class="text-sm text-black/60 mt-1.5 leading-relaxed">
+                Configured Kafka 4.4.0 in ZooKeeper-free KRaft mode, launched a combined broker/controller, created topics, and verified real-time producer-to-consumer delivery.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article data-category="de" data-cursor="ETL" class="project-card group reveal">
+            <div class="relative aspect-[16/11] bg-[#161511] rounded-sm overflow-hidden p-6 flex flex-col justify-between border border-black/10 transition-shadow duration-500 group-hover:shadow-[0_24px_55px_rgba(0,0,0,0.22)]">
+              <div class="notch-badge-light absolute top-0 right-0 w-12 h-12 bg-white flex items-center justify-center z-10">
+                <span class="w-9 h-9 rounded-sm bg-[#272a2e] group-hover:bg-emeraldAccent text-white group-hover:text-obsidian flex items-center justify-center transition-colors duration-300">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7c0-2-1-3-3-3H7C5 4 4 5 4 7z" /></svg>
+                </span>
+              </div>
+              <div class="font-mono text-[11px] text-emeraldAccent/85">03 / MEDALLION ARCHITECTURE</div>
+              <div class="my-auto flex items-center justify-center gap-2.5">
+                <div class="w-24 h-24 rounded-sm bg-[#8a5839] text-white p-3 flex flex-col justify-between transition-transform duration-500 group-hover:-translate-y-1.5">
+                  <span class="font-mono text-xs opacity-75">01</span>
+                  <div><p class="text-xs font-semibold">BRONZE</p><p class="font-mono text-[9px] opacity-80">RAW CSV</p></div>
+                </div>
+                <span class="text-emeraldAccent font-bold">→</span>
+                <div class="w-24 h-24 rounded-sm bg-[#5f6b78] text-white p-3 flex flex-col justify-between transition-transform duration-500 delay-75 group-hover:-translate-y-2.5">
+                  <span class="font-mono text-xs opacity-75">02</span>
+                  <div><p class="text-xs font-semibold">SILVER</p><p class="font-mono text-[9px] opacity-80">CLEANED</p></div>
+                </div>
+                <span class="text-emeraldAccent font-bold">→</span>
+                <div class="w-24 h-24 rounded-sm bg-emeraldAccent text-obsidian p-3 flex flex-col justify-between shadow-[0_0_24px_rgba(21,232,137,0.3)] transition-transform duration-500 delay-150 group-hover:-translate-y-3.5">
+                  <span class="font-mono text-xs font-semibold">03</span>
+                  <div><p class="text-xs font-bold">GOLD</p><p class="font-mono text-[9px]">BI READY</p></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Databricks</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">PySpark</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Delta Lake</span>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-xl font-medium tracking-tight text-obsidian">E-Commerce Medallion ETL</h3>
+              <p class="text-sm text-black/60 mt-1.5 leading-relaxed">
+                Built Bronze, Silver, and Gold Delta tables in Databricks &amp; PySpark, materializing star-schema dimension/fact tables with partitioning and broadcast joins.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article data-category="ml" data-cursor="ML" class="project-card group reveal" style="transition-delay: 80ms;">
+            <div class="relative aspect-[16/11] bg-[#101820] rounded-sm overflow-hidden p-6 flex flex-col justify-between border border-black/10 transition-shadow duration-500 group-hover:shadow-[0_24px_55px_rgba(0,0,0,0.22)]">
+              <div class="notch-badge-light absolute top-0 right-0 w-12 h-12 bg-white flex items-center justify-center z-10">
+                <span class="w-9 h-9 rounded-sm bg-[#272a2e] group-hover:bg-emeraldAccent text-white group-hover:text-obsidian flex items-center justify-center transition-colors duration-300">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="2.5"/><circle cx="16" cy="9" r="2.5"/><circle cx="15" cy="17" r="2"/></svg>
+                </span>
+              </div>
+              <div class="font-mono text-[11px] text-emeraldAccent/85">04 / UNSUPERVISED LEARNING</div>
+              <div class="my-auto bg-obsidian/85 border border-white/10 rounded-sm p-4 group-hover:scale-[1.03] transition-transform duration-500">
+                <p class="font-mono text-[10px] text-white/60 mb-2">10,000 RECORDS · 5 CLUSTERS</p>
+                <svg viewBox="0 0 330 120" class="w-full h-24">
+                  <line x1="12" y1="110" x2="320" y2="110" stroke="#374151"/><line x1="12" y1="8" x2="12" y2="110" stroke="#374151"/>
+                  <g fill="#15e889" class="animate-cluster-drift"><circle cx="38" cy="86" r="4.5"/><circle cx="52" cy="76" r="4.5"/><circle cx="68" cy="92" r="4.5"/><circle cx="78" cy="72" r="4.5"/></g>
+                  <g fill="#eab308" class="animate-cluster-drift" style="animation-delay: 0.6s;"><circle cx="94" cy="28" r="4.5"/><circle cx="112" cy="42" r="4.5"/><circle cx="128" cy="24" r="4.5"/><circle cx="142" cy="45" r="4.5"/></g>
+                  <g fill="#60a5fa" class="animate-cluster-drift" style="animation-delay: 1.2s;"><circle cx="174" cy="82" r="4.5"/><circle cx="192" cy="94" r="4.5"/><circle cx="210" cy="78" r="4.5"/><circle cx="224" cy="96" r="4.5"/></g>
+                  <g fill="#c084fc" class="animate-cluster-drift" style="animation-delay: 1.8s;"><circle cx="232" cy="24" r="4.5"/><circle cx="248" cy="38" r="4.5"/><circle cx="265" cy="22" r="4.5"/><circle cx="282" cy="44" r="4.5"/></g>
+                  <g fill="#f472b6" class="animate-cluster-drift" style="animation-delay: 2.4s;"><circle cx="126" cy="68" r="4.5"/><circle cx="144" cy="78" r="4.5"/><circle cx="158" cy="64" r="4.5"/></g>
+                </svg>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">StandardScaler</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">SciPy</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Ward Linkage</span>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-xl font-medium tracking-tight text-obsidian">Hierarchical Customer Clustering</h3>
+              <p class="text-sm text-black/60 mt-1.5 leading-relaxed">
+                Segmented 10,000 synthetic customer records on income and spending score using standardized features, Ward-linkage dendrograms, and AgglomerativeClustering.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article data-category="analytics" data-cursor="RULES" class="project-card group reveal">
+            <div class="relative aspect-[16/11] bg-[#181512] rounded-sm overflow-hidden p-6 flex flex-col justify-between border border-black/10 transition-shadow duration-500 group-hover:shadow-[0_24px_55px_rgba(0,0,0,0.22)]">
+              <div class="notch-badge-light absolute top-0 right-0 w-12 h-12 bg-white flex items-center justify-center z-10">
+                <span class="w-9 h-9 rounded-sm bg-[#272a2e] group-hover:bg-emeraldAccent text-white group-hover:text-obsidian flex items-center justify-center transition-colors duration-300">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                </span>
+              </div>
+              <div class="font-mono text-[11px] text-emeraldAccent/85">05 / ASSOCIATION MINING</div>
+              <div class="my-auto bg-obsidian/85 border border-white/10 rounded-sm p-5 group-hover:scale-[1.03] transition-transform duration-500">
+                <div class="flex items-center justify-center gap-3 text-xs text-white">
+                  <span class="rounded-sm bg-white/10 px-3 py-2">Rolls / buns</span>
+                  <span class="text-emeraldAccent font-bold">→</span>
+                  <span class="rounded-sm bg-emeraldAccent/20 border border-emeraldAccent/40 text-emeraldAccent px-3 py-2">Whole milk</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 mt-4 text-center font-mono">
+                  <div class="bg-white/5 p-2.5 rounded-sm"><b class="text-emeraldAccent text-sm">15.8%</b><p class="text-[9px] text-white/55">SUPPORT</p></div>
+                  <div class="bg-white/5 p-2.5 rounded-sm"><b class="text-emeraldAccent text-sm">78.88%</b><p class="text-[9px] text-white/55">CONFIDENCE</p></div>
+                  <div class="bg-white/5 p-2.5 rounded-sm"><b class="text-emeraldAccent text-sm">2.65</b><p class="text-[9px] text-white/55">LIFT</p></div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Pandas</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">mlxtend</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Apriori</span>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-xl font-medium tracking-tight text-obsidian">Market Basket Analysis — Apriori</h3>
+              <p class="text-sm text-black/60 mt-1.5 leading-relaxed">
+                Mined frequent itemsets and association rules across 50,000 grocery transactions using TransactionEncoder, Apriori, support, confidence, and lift metrics.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article data-category="analytics" data-cursor="FLASK" class="project-card group reveal" style="transition-delay: 80ms;">
+            <div class="relative aspect-[16/11] bg-[#16141d] rounded-sm overflow-hidden p-6 flex flex-col justify-between border border-black/10 transition-shadow duration-500 group-hover:shadow-[0_24px_55px_rgba(0,0,0,0.22)]">
+              <div class="notch-badge-light absolute top-0 right-0 w-12 h-12 bg-white flex items-center justify-center z-10">
+                <span class="w-9 h-9 rounded-sm bg-[#272a2e] group-hover:bg-emeraldAccent text-white group-hover:text-obsidian flex items-center justify-center transition-colors duration-300">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                </span>
+              </div>
+              <div class="font-mono text-[11px] text-emeraldAccent/85">06 / PYTHON WEB APP · 35+ TOOLS</div>
+              <div class="my-auto flex items-center justify-center">
+                <div class="relative w-52 h-36">
+                  <div class="absolute left-3 top-3 w-28 h-32 bg-[#e5e7eb] text-rose-600 rounded-sm p-3.5 -rotate-6 group-hover:-rotate-12 group-hover:-translate-x-2 transition-transform duration-500 shadow-xl">
+                    <b class="text-xl font-bold">PDF</b>
+                    <div class="h-px bg-gray-400 mt-4"></div><div class="h-px bg-gray-400 mt-2.5"></div>
+                  </div>
+                  <div class="absolute right-3 top-0 w-28 h-32 bg-white text-emerald-600 rounded-sm p-3.5 rotate-6 group-hover:rotate-12 group-hover:translate-x-2 transition-transform duration-500 shadow-2xl border border-black/10">
+                    <b class="text-xl font-bold">35+</b>
+                    <p class="font-mono text-[9px] text-black/60 mt-1">MERGE · OCR</p>
+                    <div class="h-px bg-gray-300 mt-3"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Python</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Flask</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Playwright</span>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h3 class="text-xl font-medium tracking-tight text-obsidian">PlayWithPDFs</h3>
+              <p class="text-sm text-black/60 mt-1.5 leading-relaxed">
+                Built a full Flask web app offering 35+ PDF utilities including merge, split, compression, OCR, and format conversions with responsive secure upload/download flows.
+              </p>
+            </div>
+          </article>
+
+          <!-- Project 7 -->
+          <article data-category="analytics" data-cursor="EDA" class="project-card md:col-span-2 group reveal">
+            <div class="grid md:grid-cols-2 gap-6 items-center bg-[#f6f7f8] border border-black/10 rounded-sm p-6 sm:p-8 transition-shadow duration-500 group-hover:shadow-[0_24px_55px_rgba(0,0,0,0.12)]">
+              <div class="relative aspect-[16/10] bg-[#101c1f] rounded-sm overflow-hidden p-6 flex flex-col justify-between">
+                <div class="font-mono text-[11px] text-emeraldAccent/85">07 / EXPLORATORY DATA ANALYSIS · ~1M ROWS</div>
+                <div class="my-auto">
+                  <div class="grid grid-cols-3 gap-2 text-center font-mono text-white">
+                    <div class="bg-white/5 border border-white/10 p-2.5 rounded-sm"><b class="text-base text-emeraldAccent">1M+</b><p class="text-[9px] text-white/55">RECORDS</p></div>
+                    <div class="bg-white/5 border border-white/10 p-2.5 rounded-sm"><b class="text-base text-white">15</b><p class="text-[9px] text-white/55">FEATURES</p></div>
+                    <div class="bg-white/5 border border-white/10 p-2.5 rounded-sm"><b class="text-base text-white">EDA</b><p class="text-[9px] text-white/55">INSIGHTS</p></div>
+                  </div>
+                  <div class="flex items-end gap-2 h-14 mt-4 border-b border-white/15 px-1">
+                    <span class="bar-grow w-full bg-emeraldAccent/30 h-[38%] rounded-t-sm"></span>
+                    <span class="bar-grow w-full bg-emeraldAccent/50 h-[58%] rounded-t-sm" style="transition-delay: 80ms;"></span>
+                    <span class="bar-grow w-full bg-emeraldAccent/40 h-[44%] rounded-t-sm" style="transition-delay: 160ms;"></span>
+                    <span class="bar-grow w-full bg-emeraldAccent/80 h-[82%] rounded-t-sm" style="transition-delay: 240ms;"></span>
+                    <span class="bar-grow w-full bg-emeraldAccent/65 h-[66%] rounded-t-sm" style="transition-delay: 320ms;"></span>
+                    <span class="bar-grow w-full bg-emeraldAccent h-[96%] rounded-t-sm" style="transition-delay: 400ms;"></span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Pandas</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">NumPy</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Matplotlib</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 font-mono text-[10px]">Seaborn</span>
+                </div>
+              </div>
+              <div>
+                <span class="font-mono text-xs text-black/50 uppercase tracking-wider">Data Analytics</span>
+                <h3 class="text-2xl font-medium tracking-tight text-obsidian mt-2">E-Commerce Customer Analytics</h3>
+                <p class="text-sm text-black/65 mt-3 leading-relaxed">
+                  Executed end-to-end exploratory analysis on ~1 million transactions—handling ingestion, deduplication, date parsing, and feature engineering to surface monthly revenue, regional, and demographic trends in reproducible notebooks.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Centered Magnetic Emerald CTA -->
+        <div class="mt-14 flex justify-center reveal">
+          <a href="https://github.com/smit-ghori" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="magnetic split-btn inline-flex items-center gap-1.5 group">
+            <span class="bg-emeraldAccent text-obsidian font-medium text-xs sm:text-sm px-7 py-3.5 rounded-sm transition-colors group-hover:bg-[#3ef5a3] overflow-hidden shadow-[0_10px_30px_rgba(21,232,137,0.28)]">
+              <span class="relative block h-5 overflow-hidden">
+                <span class="block leading-5 transition-transform duration-300 group-hover:-translate-y-full">See GitHub profile</span>
+                <span class="block leading-5 transition-transform duration-300 group-hover:-translate-y-full" aria-hidden="true">See GitHub profile</span>
+              </span>
+            </span>
+            <span class="split-circle w-11 h-11 rounded-full bg-emeraldAccent text-obsidian flex items-center justify-center transition-all duration-300 shadow-[0_10px_30px_rgba(21,232,137,0.28)]">
+              <svg class="split-arrow w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION {03} MY PROCESS (SCROLL-STAGGERED 3-STEP CARDS) -->
+    <section id="process" class="bg-white text-obsidian px-4 sm:px-8 border-b border-black/10 overflow-hidden">
+      <div class="max-w-7xl mx-auto border-x border-black/[0.07] px-4 sm:px-8 lg:px-12 py-24 relative">
+        <span class="hidden sm:block absolute -top-1 -left-1 w-2 h-2 bg-black/25"></span>
+        <span class="hidden sm:block absolute -top-1 -right-1 w-2 h-2 bg-black/25"></span>
+
+        <div class="text-center max-w-2xl mx-auto reveal">
+          <div class="inline-flex items-center gap-2 text-xs text-black/60">
+            <span class="w-2 h-2 rounded-full bg-emeraldAccent"></span>
+            <span class="font-mono tracking-wide">{03} My approach</span>
+          </div>
+          <h2 class="text-4xl sm:text-5xl font-medium tracking-[-0.04em] text-obsidian mt-3">
+            Steps I take to<br>deliver clarity
+          </h2>
+          <p class="text-sm text-black/60 mt-3">Reliable engineering from raw source to production insight.</p>
+        </div>
+
+        <div id="processGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 items-stretch">
+          <div data-stagger="0" class="process-stagger">
+            <div class="bg-[#f5f6f7] border border-black/[0.06] rounded-sm p-8 flex flex-col justify-between min-h-[280px] h-full hover:-translate-y-1.5 transition-all duration-300 reveal">
+              <div>
+                <div class="w-10 h-10 rounded-full bg-emeraldAccent/15 text-emeraldAccent flex items-center justify-center mb-6">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/></svg>
+                </div>
+                <h3 class="text-2xl font-medium tracking-tight text-obsidian">Ingest &amp; Profile</h3>
+              </div>
+              <p class="text-sm text-black/65 leading-relaxed mt-8">
+                Examine schemas, missingness, edge cases, and business goals before writing a single transformation—building a clean data foundation.
+              </p>
+            </div>
+          </div>
+
+          <div data-stagger="1" class="process-stagger">
+            <div class="bg-emeraldAccent text-obsidian rounded-sm p-8 flex flex-col justify-between min-h-[280px] h-full shadow-[0_24px_55px_rgba(21,232,137,0.3)] hover:-translate-y-1.5 transition-all duration-300 reveal" style="transition-delay: 90ms;">
+              <div>
+                <div class="w-10 h-10 rounded-full bg-white/35 text-obsidian flex items-center justify-center mb-6">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3 class="text-2xl font-medium tracking-tight text-obsidian">Pipeline &amp; Model</h3>
+              </div>
+              <p class="text-sm text-obsidian/85 leading-relaxed mt-8">
+                Design modular Medallion ETL pipelines in PySpark/Databricks, stream events with Kafka, and benchmark ML ensembles with clear validation metrics.
+              </p>
+            </div>
+          </div>
+
+          <div data-stagger="2" class="process-stagger">
+            <div class="bg-[#f5f6f7] border border-black/[0.06] rounded-sm p-8 flex flex-col justify-between min-h-[280px] h-full hover:-translate-y-1.5 transition-all duration-300 reveal" style="transition-delay: 180ms;">
+              <div>
+                <div class="w-10 h-10 rounded-full bg-emeraldAccent/15 text-emeraldAccent flex items-center justify-center mb-6">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3 class="text-2xl font-medium tracking-tight text-obsidian">Visualize &amp; Ship</h3>
+              </div>
+              <p class="text-sm text-black/65 leading-relaxed mt-8">
+                Translate model outputs and warehouse tables into reproducible notebooks, stakeholder charts, and Power BI views ready for decision-making.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION {04} TECHNICAL TOOLKIT (DARK ACCORDION WITH SPOTLIGHT) -->
+    <section id="skills" class="bg-obsidian bg-arch-grid px-4 sm:px-8 border-b border-white/10">
+      <div class="max-w-7xl mx-auto border-x border-white/[0.08] px-4 sm:px-8 lg:px-12 py-24 relative">
+        <span class="hidden sm:block absolute -top-1 -left-1 w-2 h-2 bg-white/35"></span>
+        <span class="hidden sm:block absolute -top-1 -right-1 w-2 h-2 bg-white/35"></span>
+
+        <div class="text-center max-w-xl mx-auto reveal">
+          <div class="inline-flex items-center gap-2 text-xs text-white/70">
+            <span class="w-2 h-2 rounded-full bg-emeraldAccent shadow-[0_0_10px_#15e889]"></span>
+            <span class="font-mono tracking-wide">{04} Technical toolkit</span>
+          </div>
+          <h2 class="text-4xl sm:text-6xl font-medium tracking-[-0.04em] text-white mt-3">
+            Tools of the trade
+          </h2>
+        </div>
+
+        <div class="mt-14 space-y-3" id="toolkitAccordion">
+          <div class="accordion-item is-open grid grid-cols-1 md:grid-cols-[120px_1fr] gap-3 reveal">
+            <div class="spotlight-card bg-surface border border-white/10 rounded-sm px-6 py-5 flex items-center font-mono text-2xl text-white">
+              <span class="text-emeraldAccent mr-1">/</span>01
+            </div>
+            <div class="spotlight-card bg-surface border border-white/10 rounded-sm px-6 py-5">
+              <button type="button" class="accordion-trigger relative z-10 w-full flex items-center justify-between text-left gap-4">
+                <span class="text-xl sm:text-2xl font-medium text-white">Data Engineering &amp; Pipelines</span>
+                <span class="w-8 h-8 rounded-sm border border-white/15 flex items-center justify-center text-white/75 text-lg shrink-0 accordion-icon">−</span>
+              </button>
+              <div class="accordion-content relative z-10">
+                <div class="accordion-inner">
+                  <p class="text-sm text-white/60 mt-4 leading-relaxed max-w-2xl">
+                    Building Bronze/Silver/Gold lakehouse workflows, distributed batch transformations, and event-driven streaming pipelines.
+                  </p>
+                  <div class="flex flex-wrap gap-2 mt-4">
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">PySpark</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Databricks</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Delta Lake</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Apache Airflow</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Apache Kafka</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">AWS S3</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Azure Data Factory</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item grid grid-cols-1 md:grid-cols-[120px_1fr] gap-3 reveal">
+            <div class="spotlight-card bg-surface border border-white/10 rounded-sm px-6 py-5 flex items-center font-mono text-2xl text-white">
+              <span class="text-emeraldAccent mr-1">/</span>02
+            </div>
+            <div class="spotlight-card bg-surface border border-white/10 rounded-sm px-6 py-5">
+              <button type="button" class="accordion-trigger relative z-10 w-full flex items-center justify-between text-left gap-4">
+                <span class="text-xl sm:text-2xl font-medium text-white">Programming &amp; Databases</span>
+                <span class="w-8 h-8 rounded-sm border border-white/15 flex items-center justify-center text-white/75 text-lg shrink-0 accordion-icon">+</span>
+              </button>
+              <div class="accordion-content relative z-10">
+                <div class="accordion-inner">
+                  <p class="text-sm text-white/60 mt-4 leading-relaxed max-w-2xl">
+                    Writing clean Python automation, analytical SQL queries, relational modeling, and web utilities.
+                  </p>
+                  <div class="flex flex-wrap gap-2 mt-4">
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Python</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">SQL</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">MySQL</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">SQL Server</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">C</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Java</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Flask</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item grid grid-cols-1 md:grid-cols-[120px_1fr] gap-3 reveal">
+            <div class="spotlight-card bg-surface border border-white/10 rounded-sm px-6 py-5 flex items-center font-mono text-2xl text-white">
+              <span class="text-emeraldAccent mr-1">/</span>03
+            </div>
+            <div class="spotlight-card bg-surface border border-white/10 rounded-sm px-6 py-5">
+              <button type="button" class="accordion-trigger relative z-10 w-full flex items-center justify-between text-left gap-4">
+                <span class="text-xl sm:text-2xl font-medium text-white">Machine Learning &amp; Statistics</span>
+                <span class="w-8 h-8 rounded-sm border border-white/15 flex items-center justify-center text-white/75 text-lg shrink-0 accordion-icon">+</span>
+              </button>
+              <div class="accordion-content relative z-10">
+                <div class="accordion-inner">
+                  <p class="text-sm text-white/60 mt-4 leading-relaxed max-w-2xl">
+                    Feature engineering, time-series lag modeling, regression, classification, unsupervised clustering, and ensemble validation.
+                  </p>
+                  <div class="flex flex-wrap gap-2 mt-4">
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Scikit-learn</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Regression &amp; Classification</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Clustering</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Feature Engineering</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">SciPy</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">mlxtend</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item grid grid-cols-1 md:grid-cols-[120px_1fr] gap-3 reveal">
+            <div class="spotlight-card bg-surface border border-white/10 rounded-sm px-6 py-5 flex items-center font-mono text-2xl text-white">
+              <span class="text-emeraldAccent mr-1">/</span>04
+            </div>
+            <div class="spotlight-card bg-surface border border-white/10 rounded-sm px-6 py-5">
+              <button type="button" class="accordion-trigger relative z-10 w-full flex items-center justify-between text-left gap-4">
+                <span class="text-xl sm:text-2xl font-medium text-white">Analytics, BI &amp; Workflow Tools</span>
+                <span class="w-8 h-8 rounded-sm border border-white/15 flex items-center justify-center text-white/75 text-lg shrink-0 accordion-icon">+</span>
+              </button>
+              <div class="accordion-content relative z-10">
+                <div class="accordion-inner">
+                  <p class="text-sm text-white/60 mt-4 leading-relaxed max-w-2xl">
+                    Exploratory data analysis, reproducible notebooks, and executive-ready dashboards.
+                  </p>
+                  <div class="flex flex-wrap gap-2 mt-4">
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Pandas &amp; NumPy</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Power BI</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Matplotlib &amp; Seaborn</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Jupyter &amp; Colab</span>
+                    <span class="px-3 py-1.5 rounded-sm bg-white/[0.04] border border-white/10 text-xs text-white/85">Git &amp; VS Code</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION {05} EDUCATION & RESUMES (DARK) -->
+    <section id="resumes" class="bg-obsidian bg-arch-grid px-4 sm:px-8 border-b border-white/10">
+      <div class="max-w-7xl mx-auto border-x border-white/[0.08] px-4 sm:px-8 lg:px-12 py-24 relative">
+        <span class="hidden sm:block absolute -top-1 -left-1 w-2 h-2 bg-white/35"></span>
+        <span class="hidden sm:block absolute -top-1 -right-1 w-2 h-2 bg-white/35"></span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-14">
+          <div class="reveal">
+            <div class="inline-flex items-center gap-2 text-xs text-white/70">
+              <span class="w-2 h-2 rounded-full bg-emeraldAccent shadow-[0_0_10px_#15e889]"></span>
+              <span class="font-mono tracking-wide">{05} Education</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-medium tracking-tight text-white mt-3">Academic foundation</h2>
+
+            <div class="mt-8 border-t border-white/10 divide-y divide-white/10">
+              <div class="py-5 flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="text-base sm:text-lg font-medium text-white">Master of Computer Applications (MCA)</h3>
+                  <p class="text-sm text-white/60 mt-0.5">LJ University · Ahmedabad</p>
+                </div>
+                <span class="font-mono text-xs text-emeraldAccent shrink-0">Expected 2027</span>
+              </div>
+              <div class="py-5 flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="text-base sm:text-lg font-medium text-white">Bachelor of Computer Applications (BCA)</h3>
+                  <p class="text-sm text-white/60 mt-0.5">CVM University · Anand · <span class="text-white/90">CGPA: 9.02 / 10</span></p>
+                </div>
+                <span class="font-mono text-xs text-white/60 shrink-0">2022 – 2025</span>
+              </div>
+              <div class="py-5 flex items-start justify-between gap-4">
+                <div>
+                  <h3 class="text-base sm:text-lg font-medium text-white">Higher Secondary Certificate (HSC)</h3>
+                  <p class="text-sm text-white/60 mt-0.5">CM Vidhyalaya · Palitana · 62%</p>
+                </div>
+                <span class="font-mono text-xs text-white/60 shrink-0">2022</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal" style="transition-delay: 100ms;">
+            <div class="inline-flex items-center gap-2 text-xs text-white/70">
+              <span class="w-2 h-2 rounded-full bg-emeraldAccent shadow-[0_0_10px_#15e889]"></span>
+              <span class="font-mono tracking-wide">Role-specific resumes</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-medium tracking-tight text-white mt-3">Pick your perspective</h2>
+
+            <div class="mt-8 space-y-3">
+              <a href="assets/resumes/Smit_Ghori_Data_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor="PDF ↓" class="spotlight-card group flex items-center justify-between bg-surface border border-white/10 rounded-sm p-5 transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative z-10">
+                  <p class="font-mono text-[11px] text-emeraldAccent">/01 DATA ENGINEERING</p>
+                  <p class="text-lg font-medium text-white mt-1">Data Engineer Resume</p>
+                </div>
+                <span class="relative z-10 w-10 h-10 rounded-full bg-white/5 group-hover:bg-emeraldAccent text-white group-hover:text-obsidian flex items-center justify-center transition-colors">↓</span>
+              </a>
+
+              <a href="assets/resumes/Smit_Ghori_Data_Analyst_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor="PDF ↓" class="spotlight-card group flex items-center justify-between bg-surface border border-white/10 rounded-sm p-5 transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative z-10">
+                  <p class="font-mono text-[11px] text-emeraldAccent">/02 DATA ANALYTICS</p>
+                  <p class="text-lg font-medium text-white mt-1">Data Analyst Resume</p>
+                </div>
+                <span class="relative z-10 w-10 h-10 rounded-full bg-white/5 group-hover:bg-emeraldAccent text-white group-hover:text-obsidian flex items-center justify-center transition-colors">↓</span>
+              </a>
+
+              <a href="assets/resumes/Smit_Ghori_Machine_Learning_Resume.pdf" target="_blank" rel="noopener noreferrer" data-cursor="PDF ↓" class="spotlight-card group flex items-center justify-between bg-surface border border-white/10 rounded-sm p-5 transition-transform duration-300 hover:-translate-y-1">
+                <div class="relative z-10">
+                  <p class="font-mono text-[11px] text-emeraldAccent">/03 MACHINE LEARNING</p>
+                  <p class="text-lg font-medium text-white mt-1">Machine Learning Resume</p>
+                </div>
+                <span class="relative z-10 w-10 h-10 rounded-full bg-white/5 group-hover:bg-emeraldAccent text-white group-hover:text-obsidian flex items-center justify-center transition-colors">↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION {06} CONTACT & FOOTER WITH LIVE ANIMATED VOLUMETRIC CANVAS -->
+    <footer id="contact" class="relative bg-obsidian px-4 sm:px-8 overflow-hidden">
+      <canvas id="footerCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+      <div class="absolute inset-0 noise-overlay pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto border-x border-white/[0.1] px-4 sm:px-8 lg:px-12 pt-24 pb-8">
+        <span class="hidden sm:block absolute -top-1 -left-1 w-2 h-2 bg-white/35"></span>
+        <span class="hidden sm:block absolute -top-1 -right-1 w-2 h-2 bg-white/35"></span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 items-start">
+          <div class="reveal">
+            <h2 class="text-4xl sm:text-6xl font-medium tracking-[-0.04em] leading-[1.05] text-white">
+              Let's build<br>something great<br>with data
+            </h2>
+
+            <div class="grid grid-cols-2 gap-8 mt-14 max-w-md">
+              <div>
+                <p class="text-xs text-white/55 font-mono mb-4">Menu</p>
+                <ul class="space-y-2.5 text-sm text-white/85">
+                  <li><a href="#home" class="hover:text-emeraldAccent transition-colors">Home</a></li>
+                  <li><a href="#about" class="hover:text-emeraldAccent transition-colors">About</a></li>
+                  <li><a href="#projects" class="hover:text-emeraldAccent transition-colors">Projects</a></li>
+                  <li><a href="#skills" class="hover:text-emeraldAccent transition-colors">Toolkit</a></li>
+                  <li><a href="#resumes" class="hover:text-emeraldAccent transition-colors">Resumes</a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="text-xs text-white/55 font-mono mb-4">Connect</p>
+                <p class="text-xs text-white/75 leading-relaxed mb-4">
+                  Open to full-time &amp; internship roles in Data Engineering, Analytics, and ML.
+                </p>
+                <div class="flex items-center gap-2.5">
+                  <a href="mailto:smitghori83@gmail.com" aria-label="Email Smit Ghori" class="magnetic w-9 h-9 rounded-sm bg-white text-obsidian hover:bg-emeraldAccent flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </a>
+                  <a href="https://www.linkedin.com/in/smit-ghori" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="magnetic w-9 h-9 rounded-sm bg-white text-obsidian hover:bg-emeraldAccent flex items-center justify-center font-bold text-xs transition-colors">
+                    in
+                  </a>
+                  <a href="https://github.com/smit-ghori" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="magnetic w-9 h-9 rounded-sm bg-white text-obsidian hover:bg-emeraldAccent flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                  </a>
+                </div>
+                <p class="font-mono text-[11px] text-white/70 mt-4">smitghori83@gmail.com</p>
+                <p class="font-mono text-[11px] text-white/60 mt-1">+91 6351537065</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-card bg-[#0b0d12]/90 backdrop-blur-xl border border-white/10 rounded-sm p-6 sm:p-8 shadow-2xl reveal" style="transition-delay: 100ms;">
+            <h3 class="relative z-10 text-xl font-medium text-center text-white mb-6">Let's work together</h3>
+            <form id="contactForm" class="relative z-10 space-y-3.5">
+              <input id="fName" type="text" required placeholder="Your name" class="w-full bg-white/[0.04] border border-white/10 focus:border-emeraldAccent rounded-sm px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <input id="fEmail" type="email" required placeholder="Your email" class="w-full bg-white/[0.04] border border-white/10 focus:border-emeraldAccent rounded-sm px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors">
+                <select id="fRole" class="w-full bg-[#12151b] border border-white/10 focus:border-emeraldAccent rounded-sm px-4 py-3 text-sm text-white/85 outline-none transition-colors">
+                  <option value="Data Engineering">Data Engineering</option>
+                  <option value="Data Analytics">Data Analytics</option>
+                  <option value="Machine Learning">Machine Learning</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+              <textarea id="fMessage" rows="4" required placeholder="How can we collaborate?" class="w-full bg-white/[0.04] border border-white/10 focus:border-emeraldAccent rounded-sm px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors resize-none"></textarea>
+              <button type="submit" data-cursor="SEND" class="magnetic w-full bg-emeraldAccent hover:bg-[#3ef5a3] text-obsidian font-semibold text-sm py-3.5 rounded-sm transition-colors shadow-[0_0_25px_rgba(21,232,137,0.25)]">
+                Get in touch
+              </button>
+              <p id="formFeedback" class="hidden text-center text-xs font-mono text-emeraldAccent pt-1"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="mt-20 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/65">
+          <a href="#home" class="text-white font-medium hover:text-emeraldAccent transition-colors">Smit Ghori</a>
+          <span>© <span id="year"></span> Smit Ghori · Ahmedabad, India</span>
+          <a href="#home" class="hover:text-emeraldAccent transition-colors">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+    // Shared normalized cursor coordinates (smoothly interpolated)
+    const pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.4, nx: 0.5, ny: 0.4, active: false };
+    const smoothPointer = { x: pointer.x, y: pointer.y, nx: 0.5, ny: 0.4 };
+
+    // 1. Deep Obsidian Canvas with Sharp Volumetric Light Shafts & Interactive Constellation Mesh
+    function initBeamCanvas(canvasId, particleCount = 42) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, dpr = 1;
+
+      const particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.9 + Math.random() * 1.4,
+        vy: 0.00012 + Math.random() * 0.00022,
+        vx: (Math.random() - 0.5) * 0.00014,
+        alpha: 0.14 + Math.random() * 0.35,
+      }));
+
+      // Narrower, sharper beams separated by deep black shadow bands (avoid muddy full-screen green)
+      const beams = [
+        { offset: 0.14, width: 0.095, speed: 0.34, phase: 0.0, alpha: 0.32 },
+        { offset: 0.31, width: 0.055, speed: 0.48, phase: 1.5, alpha: 0.18 },
+        { offset: 0.44, width: 0.075, speed: 0.28, phase: 2.9, alpha: 0.14 },
+      ];
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+
+      function draw(timeMs) {
+        const t = timeMs * 0.001;
+        // Pure deep obsidian base
+        ctx.fillStyle = '#07080b';
+        ctx.fillRect(0, 0, width, height);
+
+        // Localized top-left subtle emerald rim glow (right/bottom stay deep black)
+        const gx = width * (0.06 + (smoothPointer.nx - 0.5) * 0.06);
+        const gy = height * (0.06 + (smoothPointer.ny - 0.5) * 0.06);
+        const rad = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.min(width, height) * 0.58);
+        rad.addColorStop(0, 'rgba(21, 232, 137, 0.28)');
+        rad.addColorStop(0.45, 'rgba(8, 92, 54, 0.11)');
+        rad.addColorStop(1, 'rgba(7, 8, 11, 0)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Sharp diagonal volumetric light shafts
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const angle = -0.66 + (smoothPointer.nx - 0.5) * 0.05;
+        ctx.translate(width * 0.28, height * 0.36);
+        ctx.rotate(angle);
+
+        const diag = Math.hypot(width, height) * 1.3;
+        beams.forEach((b) => {
+          const drift = Math.sin(t * b.speed + b.phase) * 0.045 + (smoothPointer.ny - 0.5) * 0.035;
+          const cx = (b.offset - 0.36 + drift) * diag;
+          const bw = b.width * diag;
+          const grad = ctx.createLinearGradient(cx - bw, 0, cx + bw, 0);
+          grad.addColorStop(0, 'rgba(21, 232, 137, 0)');
+          grad.addColorStop(0.35, `rgba(16, 175, 104, ${b.alpha * 0.45})`);
+          grad.addColorStop(0.5, `rgba(21, 232, 137, ${b.alpha})`);
+          grad.addColorStop(0.65, `rgba(16, 175, 104, ${b.alpha * 0.45})`);
+          grad.addColorStop(1, 'rgba(21, 232, 137, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(cx - bw, -diag, bw * 2, diag * 2);
+        });
+        ctx.restore();
+
+        // Dark vignette mask on right & bottom to guarantee crisp black contrast
+        const rightFade = ctx.createLinearGradient(width * 0.35, 0, width, height * 0.85);
+        rightFade.addColorStop(0, 'rgba(7, 8, 11, 0)');
+        rightFade.addColorStop(0.65, 'rgba(7, 8, 11, 0.72)');
+        rightFade.addColorStop(1, 'rgba(7, 8, 11, 0.94)');
+        ctx.fillStyle = rightFade;
+        ctx.fillRect(0, 0, width, height);
+
+        // Ambient floating data-constellation nodes + cursor-reactive connections
+        const cRect = canvas.getBoundingClientRect();
+        const localMouseX = smoothPointer.x - cRect.left;
+        const localMouseY = smoothPointer.y - cRect.top;
+        const pts = [];
+
+        particles.forEach((p) => {
+          if (!prefersReducedMotion) {
+            p.y -= p.vy;
+            p.x += p.vx;
+            if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+            if (p.x < 0) p.x = 1;
+            if (p.x > 1) p.x = 0;
+          }
+          const px = p.x * width;
+          const py = p.y * height;
+          const dx = px - localMouseX;
+          const dy = py - localMouseY;
+          const dist = Math.hypot(dx, dy);
+          const near = dist < 170 ? (1 - dist / 170) : 0;
+          const fx = px + dx * near * 0.07;
+          const fy = py + dy * near * 0.07;
+          pts.push({ x: fx, y: fy, near });
+
+          if (near > 0.05) {
+            ctx.beginPath();
+            ctx.moveTo(fx, fy);
+            ctx.lineTo(localMouseX, localMouseY);
+            ctx.strokeStyle = `rgba(21, 232, 137, ${(near * 0.22).toFixed(3)})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.arc(fx, fy, p.r + near * 1.3, 0, Math.PI * 2);
+          ctx.fillStyle = near > 0.1
+            ? `rgba(21, 232, 137, ${Math.min(0.95, p.alpha + near * 0.5)})`
+            : `rgba(255, 255, 255, ${p.alpha * 0.45})`;
+          ctx.fill();
+        });
+
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(draw);
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    initBeamCanvas('heroCanvas', 42);
+    initBeamCanvas('footerCanvas', 28);
+
+    // 2. Custom Spring Cursor, Aura Glow, Magnetic Elements & Card Spotlights
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    const cursorLabel = document.getElementById('cursorLabel');
+    const cursorGlow = document.getElementById('cursorGlow');
+
+    if (isFinePointer && !prefersReducedMotion) {
+      document.documentElement.classList.add('custom-cursor-active');
+      let ringX = pointer.x, ringY = pointer.y;
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.nx = e.clientX / Math.max(1, window.innerWidth);
+        pointer.ny = e.clientY / Math.max(1, window.innerHeight);
+        if (!pointer.active) {
+          pointer.active = true;
+          cursorDot.style.opacity = '1';
+          cursorRing.style.opacity = '1';
+          cursorGlow.style.opacity = '1';
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        const ripple = document.createElement('span');
+        ripple.className = 'cursor-ripple';
+        ripple.style.left = e.clientX + 'px';
+        ripple.style.top = e.clientY + 'px';
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 580);
+      }, { passive: true });
+
+      function animateCursor() {
+        smoothPointer.x += (pointer.x - smoothPointer.x) * 0.28;
+        smoothPointer.y += (pointer.y - smoothPointer.y) * 0.28;
+        smoothPointer.nx += (pointer.nx - smoothPointer.nx) * 0.12;
+        smoothPointer.ny += (pointer.ny - smoothPointer.ny) * 0.12;
+
+        ringX += (pointer.x - ringX) * 0.14;
+        ringY += (pointer.y - ringY) * 0.14;
+
+        cursorDot.style.left = smoothPointer.x + 'px';
+        cursorDot.style.top = smoothPointer.y + 'px';
+        cursorRing.style.left = ringX + 'px';
+        cursorRing.style.top = ringY + 'px';
+        cursorGlow.style.left = ringX + 'px';
+        cursorGlow.style.top = ringY + 'px';
+
+        requestAnimationFrame(animateCursor);
+      }
+      requestAnimationFrame(animateCursor);
+
+      // Context-aware cursor ring morphing
+      const interactiveTargets = document.querySelectorAll('a, button, [data-cursor]');
+      interactiveTargets.forEach((el) => {
+        el.addEventListener('pointerenter', () => {
+          const label = el.getAttribute('data-cursor');
+          if (label) {
+            cursorRing.style.width = '68px';
+            cursorRing.style.height = '68px';
+            cursorRing.style.backgroundColor = 'rgba(21, 232, 137, 0.92)';
+            cursorRing.style.borderColor = '#15e889';
+            cursorLabel.textContent = label;
+            cursorLabel.style.opacity = '1';
+            cursorDot.style.opacity = '0';
+          } else {
+            cursorRing.style.width = '50px';
+            cursorRing.style.height = '50px';
+            cursorRing.style.backgroundColor = 'rgba(21, 232, 137, 0.12)';
+            cursorRing.style.borderColor = '#15e889';
+          }
+        });
+        el.addEventListener('pointerleave', () => {
+          cursorRing.style.width = '36px';
+          cursorRing.style.height = '36px';
+          cursorRing.style.backgroundColor = 'transparent';
+          cursorRing.style.borderColor = 'rgba(21, 232, 137, 0.6)';
+          cursorLabel.style.opacity = '0';
+          cursorDot.style.opacity = '1';
+        });
+      });
+
+      // Hide custom cursor inside form inputs so native text caret stays clear
+      document.querySelectorAll('input, textarea, select').forEach((field) => {
+        field.addEventListener('pointerenter', () => {
+          cursorDot.style.opacity = '0';
+          cursorRing.style.opacity = '0';
+        });
+        field.addEventListener('pointerleave', () => {
+          cursorDot.style.opacity = '1';
+          cursorRing.style.opacity = '1';
+        });
+      });
+
+      // Magnetic button pull
+      document.querySelectorAll('.magnetic').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.24;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.24;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
+      });
+
+      // Spotlight border/surface tracking on dark cards
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      // 3D Tilt + Dynamic Cursor Glare on Portrait Card
+      const portraitCard = document.getElementById('portraitCard');
+      const portraitGlare = document.getElementById('portraitGlare');
+      if (portraitCard && portraitGlare) {
+        portraitCard.addEventListener('pointermove', (e) => {
+          const rect = portraitCard.getBoundingClientRect();
+          const px = ((e.clientX - rect.left) / rect.width) * 100;
+          const py = ((e.clientY - rect.top) / rect.height) * 100;
+          const x = px / 100 - 0.5;
+          const y = py / 100 - 0.5;
+          portraitCard.style.transform = `rotateX(${(-y * 12).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg) translateY(-5px)`;
+          portraitGlare.style.background = `radial-gradient(280px circle at ${px.toFixed(1)}% ${py.toFixed(1)}%, rgba(21,232,137,0.26), transparent 65%)`;
+        });
+        portraitCard.addEventListener('pointerleave', () => {
+          portraitCard.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      }
+    }
+
+    // 3. Top Scroll Progress & Staggered Process Cards on Scroll
+    const scrollProgress = document.getElementById('scrollProgress');
+    const processCards = document.querySelectorAll('.process-stagger');
+    function onScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      scrollProgress.style.width = pct + '%';
+
+      if (!prefersReducedMotion && window.innerWidth >= 768 && processCards.length) {
+        const grid = document.getElementById('processGrid');
+        if (grid) {
+          const rect = grid.getBoundingClientRect();
+          const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight * 0.72)));
+          const remaining = 1 - progress;
+          processCards.forEach((card) => {
+            const idx = Number(card.dataset.stagger || 0);
+            const offset = idx * 34 * remaining;
+            card.style.transform = `translateY(${offset.toFixed(1)}px)`;
+          });
+        }
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // 4. Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
+
+    // 5. Scroll reveal observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 6. Animated counter in hero
+    document.querySelectorAll('.counter').forEach(el => {
+      const target = Number(el.dataset.count || 0);
+      const suffix = el.dataset.suffix || '';
+      const start = performance.now();
+      const duration = 1200;
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+
+    // 7. Project category filter tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-obsidian', 'text-white');
+          b.classList.add('bg-black/5', 'text-black/70');
+        });
+        btn.classList.remove('bg-black/5', 'text-black/70');
+        btn.classList.add('bg-obsidian', 'text-white');
+
+        projectCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // 8. Toolkit accordion toggle
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    accordionItems.forEach(item => {
+      const trigger = item.querySelector('.accordion-trigger');
+      const icon = item.querySelector('.accordion-icon');
+      trigger.addEventListener('click', () => {
+        const wasOpen = item.classList.contains('is-open');
+        accordionItems.forEach(other => {
+          other.classList.remove('is-open');
+          other.querySelector('.accordion-icon').textContent = '+';
+        });
+        if (!wasOpen) {
+          item.classList.add('is-open');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    // 9. Contact form -> prefilled mailto with clipboard fallback
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const email = document.getElementById('fEmail').value.trim();
+      const role = document.getElementById('fRole').value;
+      const msg = document.getElementById('fMessage').value.trim();
+
+      const subject = encodeURIComponent(`[Portfolio] ${role} Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nArea: ${role}\n\n${msg}`);
+      window.location.href = `mailto:smitghori83@gmail.com?subject=${subject}&body=${body}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('smitghori83@gmail.com').catch(() => {});
+      }
+      formFeedback.textContent = 'Opening email client (smitghori83@gmail.com copied to clipboard as backup).';
+      formFeedback.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
